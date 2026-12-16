@@ -159,7 +159,7 @@ body:not(.is-loading) .intro-trail{transform:scaleX(0)}
 .truck .dr{stroke:#1B2435;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .truck .thin{stroke-width:1;stroke:rgba(27,36,53,.35)}
 .truck .rib{stroke-width:1;stroke:rgba(27,36,53,.09)}
-.truck .f-side{fill:url(#gSide)}.truck .f-dark{fill:#1B2435}.truck .f-cab{fill:url(#gCab)}.truck .f-cab2{fill:#182C52}.truck .f-glass{fill:url(#gGlass)}
+.truck .f-side{fill:url(#gSide)}.truck .f-dark{fill:#1B2435}.truck .f-cab{fill:url(#gCab)}.truck .f-cab2{fill:#0B3688}.truck .f-glass{fill:url(#gGlass)}
 .truck .f-unit{fill:#DDE1E6}
 .t-brand{font-family:var(--fh);font-weight:600;font-size:62px;letter-spacing:.04em;fill:var(--navy)}
 .t-sub{font-family:var(--fb);font-size:14px;letter-spacing:.4em;fill:#6A7584}

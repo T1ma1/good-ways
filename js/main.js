@@ -105,7 +105,7 @@
 
   /* ---------- нижняя панель на телефоне ---------- */
   (function mbar() {
-    const bar = $('#mbar'), zones = [$('#calc'), $('.ftr')];
+    const bar = $('#mbar'), zones = [$('#calc'), $('#fin'), $('.ftr')];
     const seen = new Set();
     let inHow = false;   // на коротком экране панель не должна закрывать шаги закреплённой секции
     new IntersectionObserver(([e]) => { inHow = e.isIntersecting; upd(); }, { rootMargin: '-50% 0px -50% 0px' }).observe($('#how'));
@@ -405,30 +405,4 @@
     });
   })();
 
-  /* ---------- заявка ---------- */
-  (function form() {
-    const f = $('#form'), err = $('#formErr');
-    const bind = (inp, out, empty) => $(inp).addEventListener('input', e => { $(out).textContent = e.target.value.trim() || empty; });
-    bind('#fFrom', '#bFrom', 'Москва'); bind('#fTo', '#bTo', 'Ваш город'); bind('#fWhat', '#bWhat', '—'); bind('#fVol', '#bVol', '—');
-    f.addEventListener('input', e => { e.target.closest('.fld')?.classList.remove('is-bad'); err.hidden = true; });
-    f.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = new FormData(f), bad = [];
-      ['from', 'to', 'name', 'tel'].forEach(n => {
-        const el = f.elements[n], ok = el.value.trim().length > 1 && (n !== 'tel' || el.value.replace(/\D/g, '').length >= 10);
-        el.closest('.fld').classList.toggle('is-bad', !ok);
-        if (!ok) bad.push(el);
-      });
-      if (bad.length) { err.textContent = 'Заполните маршрут, имя и телефон — без них не посчитать.'; err.hidden = false; bad[0].focus(); return; }
-      if (!f.elements.agree.checked) { err.textContent = 'Отметьте согласие на обработку персональных данных.'; err.hidden = false; f.elements.agree.focus(); return; }
-      const text = [
-        'Маршрут: ' + d.get('from') + ' → ' + d.get('to'),
-        'Груз: ' + (d.get('what') || 'не указан'),
-        'Объём / вес: ' + (d.get('vol') || 'не указан'),
-        'Имя: ' + d.get('name'),
-        'Телефон: ' + d.get('tel')
-      ].join('\n');
-      location.href = 'mailto:info@good-ways.ru?subject=' + encodeURIComponent('Заявка на расчёт перевозки') + '&body=' + encodeURIComponent(text);
-    });
-  })();
 })();
