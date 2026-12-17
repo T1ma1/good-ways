@@ -52,6 +52,18 @@ AddDefaultCharset UTF-8
   RewriteCond %{REQUEST_URI} (^|/)\.(?!well-known/)
   RewriteRule ^ - [F,L]
 
+  # адреса старого сайта продолжают работать: в договоре указан good-ways.ru/oferta
+  RewriteRule ^(oferta|pravila|rekvizit)/$ /$1 [R=301,L]
+  RewriteRule ^(oferta|pravila|rekvizit)$ /$1.html [L]
+  RewriteRule ^doc/?$ /partneram.html [R=301,L]
+  RewriteRule ^politica/?$ /privacy.html [R=301,L]
+  RewriteRule ^soglasiye-na-obrabotku-personalnykh-dannykh/?$ /consent.html [R=301,L]
+  RewriteRule ^uslugi/?$ /#cargo [R=301,NE,L]
+  RewriteRule ^cena/?$ /#calc [R=301,NE,L]
+  RewriteRule ^napravlenia/?$ /#routes [R=301,NE,L]
+  RewriteRule ^avtopark/?$ /#fleet [R=301,NE,L]
+  RewriteRule ^(okompanii|contakts)/?$ / [R=301,L]
+
   # Переход на https ВКЛЮЧАТЬ ТОЛЬКО ПОСЛЕ выпуска SSL для домена в панели Beget
   # (проверка: https://<домен> открывается без предупреждения). Без сертификата этот
   # переход делает сайт недоступным. Чтобы включить — убрать «# » в трёх строках ниже.
