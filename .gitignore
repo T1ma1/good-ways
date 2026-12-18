@@ -3,3 +3,7 @@
 *.zip
 CLAUDE.md
 docs/
+# служебные данные сервера: ключи, история редакций, черновики, письма
+/data/*
+!/data/.htaccess
+!/data/config.example.php

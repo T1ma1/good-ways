@@ -1,0 +1,717 @@
+{
+ "note": "Поля и вопросы перенесены с anketa.good-ways.ru без изменений. kind: вид поля; opt: необязательное; na: показывать кнопку «нет данных»; len: обычная длина номера для подсказки (не запрет).",
+ "types": {
+  "ip": {
+   "label": "Индивидуальный предприниматель",
+   "short": "ИП",
+   "title": "Анкета для ИП",
+   "groups": [
+    {
+     "title": "Идентификационные номера",
+     "fields": [
+      {
+       "name": "inn",
+       "label": "ИНН",
+       "len": [
+        12
+       ]
+      },
+      {
+       "name": "ogrnip",
+       "label": "ОГРНИП",
+       "len": [
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Банковские реквизиты",
+     "fields": [
+      {
+       "name": "bank_account",
+       "label": "Расчетный счет",
+       "len": [
+        20
+       ]
+      },
+      {
+       "name": "bank_correspondent_account",
+       "label": "Корреспондентский счет банка",
+       "len": [
+        20
+       ]
+      },
+      {
+       "name": "bank_name",
+       "label": "Наименование банка"
+      },
+      {
+       "name": "bank_bik",
+       "label": "БИК банка",
+       "len": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ФИО / Наименование",
+     "fields": [
+      {
+       "name": "fio_full",
+       "label": "ФИО (полное)"
+      },
+      {
+       "name": "fio_initials",
+       "label": "ФИО (инициалы)"
+      }
+     ]
+    },
+    {
+     "title": "Адреса",
+     "fields": [
+      {
+       "name": "address_legal",
+       "label": "Юридический адрес (полный, включая офис/квартиру)",
+       "kind": "long"
+      },
+      {
+       "name": "address_actual",
+       "label": "Фактический адрес",
+       "kind": "long",
+       "same": "address_legal"
+      },
+      {
+       "name": "address_postal",
+       "label": "Почтовый адрес",
+       "kind": "long",
+       "same": "address_legal"
+      }
+     ]
+    },
+    {
+     "title": "Филиалы / представительства",
+     "fields": [
+      {
+       "name": "branch_name",
+       "label": "Наименование",
+       "na": true
+      },
+      {
+       "name": "branch_address",
+       "label": "Адрес",
+       "kind": "long",
+       "na": true
+      },
+      {
+       "name": "branch_ids",
+       "label": "Идентификационные номера",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Данные ИП",
+     "fields": [
+      {
+       "name": "ip_signer_position",
+       "label": "Должность подписанта (при наличии)",
+       "opt": true
+      },
+      {
+       "name": "ip_passport",
+       "label": "Паспортные данные",
+       "kind": "long",
+       "secret": true
+      },
+      {
+       "name": "ip_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "ip_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Главный бухгалтер / отчётность",
+     "fields": [
+      {
+       "name": "accountant_name",
+       "label": "ФИО",
+       "na": true
+      },
+      {
+       "name": "accountant_passport",
+       "label": "Паспортные данные",
+       "kind": "long",
+       "secret": true,
+       "na": true
+      },
+      {
+       "name": "accountant_phone",
+       "label": "Телефон",
+       "kind": "tel",
+       "na": true
+      },
+      {
+       "name": "accountant_email",
+       "label": "Эл. почта",
+       "kind": "email",
+       "na": true
+      },
+      {
+       "name": "outsourcing_name",
+       "label": "Наименование (аутсорсер)",
+       "na": true
+      },
+      {
+       "name": "outsourcing_inn",
+       "label": "ИНН (аутсорсер)",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Имущество",
+     "fields": [
+      {
+       "name": "assets_description",
+       "label": "Описание",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Виды деятельности",
+     "fields": [
+      {
+       "name": "activity_main",
+       "label": "Основной",
+       "kind": "long"
+      },
+      {
+       "name": "activity_additional",
+       "label": "Дополнительные",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Система налогообложения",
+     "fields": [
+      {
+       "name": "tax_system",
+       "label": "Наименование"
+      },
+      {
+       "name": "tax_system_period",
+       "label": "С какого периода применяется"
+      }
+     ]
+    },
+    {
+     "title": "Контрагенты",
+     "fields": [
+      {
+       "name": "contractors_opf",
+       "label": "ОПФ контрагентов",
+       "kind": "long"
+      },
+      {
+       "name": "contractors_subjects",
+       "label": "Предметы сделок",
+       "kind": "long"
+      }
+     ]
+    },
+    {
+     "title": "Сотрудники",
+     "fields": [
+      {
+       "name": "employees_count",
+       "label": "Количество"
+      }
+     ]
+    },
+    {
+     "title": "Иностранные счета",
+     "fields": [
+      {
+       "name": "foreign_accounts",
+       "label": "Реквизиты",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Общие контакты",
+     "fields": [
+      {
+       "name": "contact_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "contact_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Контакты юриста",
+     "fields": [
+      {
+       "name": "lawyer_name",
+       "label": "ФИО",
+       "na": true
+      },
+      {
+       "name": "lawyer_phone",
+       "label": "Телефон",
+       "kind": "tel",
+       "na": true
+      },
+      {
+       "name": "lawyer_email",
+       "label": "Эл. почта",
+       "kind": "email",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Контакты ответственного лица",
+     "fields": [
+      {
+       "name": "responsible_position",
+       "label": "Должность"
+      },
+      {
+       "name": "responsible_name",
+       "label": "ФИО"
+      },
+      {
+       "name": "responsible_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "responsible_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Сайт",
+     "fields": [
+      {
+       "name": "website",
+       "label": "Адрес сайта",
+       "na": true
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "text": "Зависит ли деятельность Вашей компании от внешнего финансирования (международное финансирование, кредитование, финансирование от иных лиц)?",
+     "hint": "Если да – указать вид, степень, размер и периодичность финансирования"
+    },
+    {
+     "id": "q2",
+     "text": "Есть ли по отношению к Вашей компании аффилированные или иные подконтрольные / тесно взаимосвязанные лица (не указанные в выписке ЕГРИП)?",
+     "hint": "Если есть – указать наименование, реквизиты и степень влияния"
+    },
+    {
+     "id": "q3",
+     "text": "Есть ли у Вашей компании сделки, которые значительно отличаются от обычных видов деятельности компании?",
+     "hint": "Если да – написать краткую характеристику сделки (вид договора/иного документа, его предмет, вид финансирования/ оплаты)"
+    },
+    {
+     "id": "q4",
+     "text": "Есть ли у Вашей компании и/или Ваших аффилированных лиц счета за пределами РФ?",
+     "hint": "Если да – указать данные (ФИО/Наименование владельца, реквизиты, наименование страны)"
+    }
+   ]
+  },
+  "ul": {
+   "label": "Юридическое лицо",
+   "short": "Юридическое лицо",
+   "title": "Анкета для Юридических лиц",
+   "groups": [
+    {
+     "title": "Идентификационные номера",
+     "fields": [
+      {
+       "name": "inn",
+       "label": "ИНН",
+       "len": [
+        10
+       ]
+      },
+      {
+       "name": "kpp",
+       "label": "КПП",
+       "len": [
+        9
+       ]
+      },
+      {
+       "name": "ogrn",
+       "label": "ОГРН",
+       "len": [
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Банковские реквизиты",
+     "fields": [
+      {
+       "name": "bank_account",
+       "label": "Расчетный счет",
+       "len": [
+        20
+       ]
+      },
+      {
+       "name": "bank_correspondent_account",
+       "label": "Корреспондентский счет банка",
+       "len": [
+        20
+       ]
+      },
+      {
+       "name": "bank_name",
+       "label": "Наименование банка"
+      },
+      {
+       "name": "bank_bik",
+       "label": "БИК банка",
+       "len": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ФИО / Наименование",
+     "fields": [
+      {
+       "name": "fullname",
+       "label": "Наименование (полное)",
+       "kind": "long"
+      },
+      {
+       "name": "shortname",
+       "label": "Наименование (сокращенное)"
+      }
+     ]
+    },
+    {
+     "title": "Адреса",
+     "fields": [
+      {
+       "name": "address_legal",
+       "label": "Юридический адрес (полный, включая офис/квартиру)",
+       "kind": "long"
+      },
+      {
+       "name": "address_actual",
+       "label": "Фактический адрес",
+       "kind": "long",
+       "same": "address_legal"
+      },
+      {
+       "name": "address_postal",
+       "label": "Почтовый адрес",
+       "kind": "long",
+       "same": "address_legal"
+      }
+     ]
+    },
+    {
+     "title": "Филиалы / представительства",
+     "fields": [
+      {
+       "name": "branch_name",
+       "label": "Наименование",
+       "na": true
+      },
+      {
+       "name": "branch_address",
+       "label": "Адрес",
+       "kind": "long",
+       "na": true
+      },
+      {
+       "name": "branch_ids",
+       "label": "Идентификационные номера",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Уставной капитал",
+     "fields": [
+      {
+       "name": "authorized_capital",
+       "label": "Размер (руб.)"
+      }
+     ]
+    },
+    {
+     "title": "Учредители",
+     "fields": [
+      {
+       "name": "founder_name",
+       "label": "ФИО",
+       "kind": "long"
+      },
+      {
+       "name": "founder_share",
+       "label": "Размер доли"
+      }
+     ]
+    },
+    {
+     "title": "Единоличный исполнительный орган (ЕИО)",
+     "fields": [
+      {
+       "name": "ceo_position",
+       "label": "Должность"
+      },
+      {
+       "name": "ceo_name",
+       "label": "ФИО"
+      },
+      {
+       "name": "ceo_passport",
+       "label": "Паспортные данные",
+       "kind": "long",
+       "secret": true
+      },
+      {
+       "name": "ceo_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "ceo_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Главный бухгалтер / отчётность",
+     "fields": [
+      {
+       "name": "accountant_name",
+       "label": "ФИО",
+       "na": true
+      },
+      {
+       "name": "accountant_passport",
+       "label": "Паспортные данные",
+       "kind": "long",
+       "secret": true,
+       "na": true
+      },
+      {
+       "name": "accountant_phone",
+       "label": "Телефон",
+       "kind": "tel",
+       "na": true
+      },
+      {
+       "name": "accountant_email",
+       "label": "Эл. почта",
+       "kind": "email",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Имущество",
+     "fields": [
+      {
+       "name": "assets_description",
+       "label": "Описание",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Виды деятельности",
+     "fields": [
+      {
+       "name": "activity_main",
+       "label": "Основной",
+       "kind": "long"
+      },
+      {
+       "name": "activity_additional",
+       "label": "Дополнительные",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Система налогообложения",
+     "fields": [
+      {
+       "name": "tax_system",
+       "label": "Наименование"
+      },
+      {
+       "name": "tax_system_period",
+       "label": "С какого периода применяется"
+      }
+     ]
+    },
+    {
+     "title": "Контрагенты",
+     "fields": [
+      {
+       "name": "contractors_opf",
+       "label": "ОПФ контрагентов",
+       "kind": "long"
+      },
+      {
+       "name": "contractors_subjects",
+       "label": "Предметы сделок",
+       "kind": "long"
+      }
+     ]
+    },
+    {
+     "title": "Сотрудники",
+     "fields": [
+      {
+       "name": "employees_count",
+       "label": "Количество"
+      }
+     ]
+    },
+    {
+     "title": "Иностранные счета",
+     "fields": [
+      {
+       "name": "foreign_accounts",
+       "label": "Реквизиты",
+       "kind": "long",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Общие контакты",
+     "fields": [
+      {
+       "name": "contact_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "contact_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Контакты юриста",
+     "fields": [
+      {
+       "name": "lawyer_name",
+       "label": "ФИО",
+       "na": true
+      },
+      {
+       "name": "lawyer_phone",
+       "label": "Телефон",
+       "kind": "tel",
+       "na": true
+      },
+      {
+       "name": "lawyer_email",
+       "label": "Эл. почта",
+       "kind": "email",
+       "na": true
+      }
+     ]
+    },
+    {
+     "title": "Контакты ответственного лица",
+     "fields": [
+      {
+       "name": "responsible_position",
+       "label": "Должность"
+      },
+      {
+       "name": "responsible_name",
+       "label": "ФИО"
+      },
+      {
+       "name": "responsible_phone",
+       "label": "Телефон",
+       "kind": "tel"
+      },
+      {
+       "name": "responsible_email",
+       "label": "Эл. почта",
+       "kind": "email"
+      }
+     ]
+    },
+    {
+     "title": "Сайт",
+     "fields": [
+      {
+       "name": "website",
+       "label": "Адрес сайта",
+       "na": true
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "text": "Зависит ли деятельность Вашей компании от внешнего финансирования (международное финансирование, кредитование, финансирование от иных лиц)?",
+     "hint": "Если да – указать вид, степень, размер и периодичность финансирования"
+    },
+    {
+     "id": "q2",
+     "text": "Есть ли по отношению к Вашей компании аффилированные или иные подконтрольные / тесно взаимосвязанные лица (не указанные в выписке ЕГРЮЛ)?",
+     "hint": "Если есть – указать наименование, реквизиты и степень влияния"
+    },
+    {
+     "id": "q3",
+     "text": "Есть ли у Вашей компании сделки, которые значительно отличаются от обычных видов деятельности компании?",
+     "hint": "Если да – написать краткую характеристику сделки (вид договора/иного документа, его предмет, вид финансирования/ оплаты)"
+    },
+    {
+     "id": "q4",
+     "text": "Есть ли у Вашей компании и/или Ваших аффилированных лиц счета за пределами РФ?",
+     "hint": "Если да – указать данные (ФИО/Наименование владельца, реквизиты, наименование страны)"
+    }
+   ]
+  }
+ }
+}

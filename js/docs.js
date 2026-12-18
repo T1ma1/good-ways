@@ -24,6 +24,9 @@
     say(await copy(t) ? 'Все реквизиты скопированы' : 'Не получилось скопировать, выделите текст вручную');
   });
 
+  // если PDF этой редакции нет, вместо скачивания стоит кнопка печати: браузер сам сохраняет страницу в PDF
+  $$('[data-print]').forEach(b => b.addEventListener('click', () => print()));
+
   /* ---------- договор ---------- */
   const txt = $('#txt'); if (!txt) return;
   const toc = $('#toc'), tb = $('#tocB'), links = $$('#tocL a'), secs = $$('section', txt);

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета контрагента — Good Ways</title>
+<meta name="description" content="Анкета контрагента ООО «Гудвейс» для индивидуальных предпринимателей и юридических лиц.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/docs.css">
+<link rel="stylesheet" href="css/anketa.css">
+</head>
+<body class="doc ank">
+<a class="skip" href="#main">К содержанию</a>
+<header class="dh"><div class="wrap dh-in">
+  <a class="dh-logo" href="index.html"><img src="assets/img/logo.svg" width="210" height="34" alt="Good Ways, на главную"></a>
+  <nav aria-label="Партнёрам"><a href="partneram.html">Партнёрам</a><a href="oferta.html">Оферта</a><a href="rekvizit.html">Реквизиты</a><a href="anketa.html" aria-current="page">Анкета</a></nav>
+  <a class="dh-tel" href="tel:88007750605">8 800 775-06-05</a>
+</div></header>
+<main id="main" class="wrap">
+<div class="ph">
+  <h1>Анкета контрагента</h1>
+  <p class="lead">Для индивидуальных предпринимателей и юридических лиц.</p>
+</div>
+
+<noscript><p class="an-note">Для заполнения анкеты включите JavaScript в браузере или позвоните нам: <a href="tel:88007750605">8 800 775-06-05</a>.</p></noscript>
+<div class="an-note" id="demo" hidden>
+  <p><b>Это демонстрация страницы.</b> Отсюда анкета не отправляется: в конце вы увидите, какое письмо получит компания. Действующая анкета пока здесь: <a href="https://anketa.good-ways.ru/" target="_blank" rel="noopener">anketa.good-ways.ru</a></p>
+</div>
+
+<form id="af" novalidate autocomplete="off" hidden>
+  <fieldset class="who" id="who">
+    <legend>Кто заполняет анкету</legend>
+    <div class="who-o">
+      <label><input type="radio" name="type" value="ip"><span><b>Индивидуальный предприниматель</b><i id="whoIp"></i></span></label>
+      <label><input type="radio" name="type" value="ul"><span><b>Юридическое лицо</b><i id="whoUl"></i></span></label>
+    </div>
+  </fieldset>
+
+  <div class="lay" id="lay" hidden>
+    <aside class="toc an-toc" id="toc">
+      <div class="prog" id="prog"><p><b id="progN">0</b> из <span id="progA">0</span> заполнено</p><div class="prog-b"><i id="progB"></i></div></div>
+      <button class="toc-b" id="tocB" type="button" aria-expanded="false" aria-controls="tocL"><span id="tocT">Разделы анкеты</span></button>
+      <nav id="tocL" aria-label="Разделы анкеты"><ol id="tocO"></ol></nav>
+    </aside>
+    <div class="an-body">
+      <p class="an-rule">Заполнить нужно все поля. Если данных нет, напишите «отсутствует», «нет» или «не предусмотрено»: рядом с такими полями есть кнопка «Нет данных».</p>
+      <div id="groups"></div>
+      <section class="g" id="gq"><h2><span id="gqN"></span>Вопросы</h2><div id="qs"></div></section>
+      <section class="g fin" id="gfin">
+        <input type="text" name="company_site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ck" id="ckL"><input type="checkbox" id="consent"><span>Согласен на обработку и хранение персональных данных и принимаю условия <a href="privacy.html" target="_blank" rel="noopener">политики конфиденциальности</a></span></label>
+        <p class="fe" id="ckE" hidden>Без согласия анкету отправить нельзя.</p>
+        <div class="an-err" id="err" role="alert" hidden></div>
+        <div class="acts"><button class="btn" type="submit" id="send"><span>Отправить анкету</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="lnk" type="button" id="wipe">Очистить анкету</button></div>
+        <p class="an-small">Пока вкладка открыта, введённое сохраняется в браузере и не пропадёт при обновлении страницы. Паспортные данные в это хранилище не попадают.</p>
+      </section>
+    </div>
+  </div>
+</form>
+
+<section class="done" id="done" hidden tabindex="-1">
+  <div class="done-h">
+    <h2 id="doneT">Анкета отправлена</h2>
+    <p class="lead" id="doneL"></p>
+    <div class="acts"><button class="btn" type="button" id="prn"><span>Распечатать копию</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 7V3h8v4M6 14H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-2M6 11.500h8V17H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button><a class="lnk" href="oferta.html">Оферта для перевозчиков</a><button class="lnk" type="button" id="back" hidden>Вернуться к анкете</button></div>
+  </div>
+  <div class="copy" id="copy"></div>
+</section>
+</main>
+<footer class="df"><div class="wrap">
+  <p>ООО «Гудвейс», ИНН 5038144508</p>
+  <p><a href="index.html">На главную</a><a href="tel:88007750605">8 800 775-06-05</a><a href="mailto:info@good-ways.ru">info@good-ways.ru</a><a href="privacy.html">Политика конфиденциальности</a></p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/docs.js" defer></script>
+<script src="js/anketa.js" defer></script>
+</body>
+</html>

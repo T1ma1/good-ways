@@ -1,5 +1,5 @@
-# Good Ways — статический сайт на Beget (Apache)
-DirectoryIndex index.html
+# Good Ways (Apache). Страницы статические; на PHP работают только редактор документов (/admin/) и приём анкеты (/api/)
+DirectoryIndex index.html index.php
 Options -Indexes
 AddDefaultCharset UTF-8
 
@@ -43,7 +43,7 @@ AddDefaultCharset UTF-8
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), midi=(), display-capture=(), xr-spatial-tracking=()"
   # CSP: всё своё, наружу запросов нет. Пока в режиме отчёта: нарушения видны
   # в консоли браузера, ничего не блокируется. Через неделю без нарушений — убрать «-Report-Only».
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests"
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -53,8 +53,12 @@ AddDefaultCharset UTF-8
   RewriteRule ^ - [F,L]
 
   # адреса старого сайта продолжают работать: в договоре указан good-ways.ru/oferta
-  RewriteRule ^(oferta|pravila|rekvizit)/$ /$1 [R=301,L]
-  RewriteRule ^(oferta|pravila|rekvizit)$ /$1.html [L]
+  # служебные папки: настройки и история редакций, исходники документов, код редактора
+  RewriteRule ^(data|content|admin/lib)(/|$) - [F,L]
+  RewriteRule ^README\.md$ - [F,L]
+
+  RewriteRule ^(oferta|pravila|rekvizit|anketa)/$ /$1 [R=301,L]
+  RewriteRule ^(oferta|pravila|rekvizit|anketa)$ /$1.html [L]
   RewriteRule ^doc/?$ /partneram.html [R=301,L]
   RewriteRule ^politica/?$ /privacy.html [R=301,L]
   RewriteRule ^soglasiye-na-obrabotku-personalnykh-dannykh/?$ /consent.html [R=301,L]
