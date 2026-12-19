@@ -1,7 +1,7 @@
-/* GOOD WAYS — подбор перевозки: пять вопросов → готовая заявка в WhatsApp. Без библиотек и без сервера. */
+/* GOOD WAYS — подбор перевозки: пять вопросов → заявка письмом на почту компании (api/zayavka.php). Без PHP открывается почтовая программа. Без библиотек. */
 (() => {
   'use strict';
-  const WA = '79036224808';                 // ← номер WhatsApp, куда уходят заявки
+  const WA = '79036224808';                 // ← WhatsApp: запасной путь
   const MAIL = 'info@good-ways.ru';
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -34,7 +34,8 @@
     tentk: { n: 'Тентованный кузов',         s: '15–18 паллет, 36–45 м³', cap: 18 }
   };
   const WHEN = { asap: 'срочно, сегодня или завтра', week: 'на этой неделе', date: '', reg: 'регулярные рейсы', ask: 'пока узнаю цену' };
-  const S = { from: '', to: '', cargo: '', detail: '', temp: -18, mode: 'pal', pal: 12, ton: 5, dim: {}, body: '', when: '', date: '', ins: false, name: '', note: '', step: 1, max: 1 };
+  const S = { from: '', to: '', cargo: '', detail: '', temp: -18, mode: 'pal', pal: 12, ton: 5, dim: {}, body: '', when: '', date: '', ins: false, name: '', note: '', phone: '', step: 1, max: 1 };
+  let tok = '', live = null;   // ключ формы и признак, что сервер принимает заявки
   const SAVE = ['from', 'to', 'cargo', 'detail', 'temp', 'mode', 'pal', 'ton', 'dim', 'body', 'when', 'date', 'ins', 'step', 'max'];
   try { const o = JSON.parse(sessionStorage.getItem('gw-trip') || 'null'); if (o) SAVE.forEach(k => { if (o[k] !== undefined) S[k] = o[k]; }); } catch (e) {}
   const save = () => { try { sessionStorage.setItem('gw-trip', JSON.stringify(Object.fromEntries(SAVE.map(k => [k, S[k]])))); } catch (e) {} };
@@ -71,6 +72,7 @@
     L.push('Кузов: ' + BODY[body()].n.toLowerCase() + (S.body ? '' : ' (предварительно)'));
     if (S.when) L.push('Когда: ' + whenTxt());
     if (S.ins) L.push('Страхование груза: да');
+    if (S.phone) L.push('Телефон: ' + S.phone);
     if (S.name) L.push('Имя: ' + S.name);
     if (S.note) L.push('Комментарий: ' + S.note);
     return L.join('\n');
@@ -341,7 +343,6 @@
     const msg = message();
     $('#waText').textContent = msg;
     $('#waBtn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    $('#waMail').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Заявка на перевозку: ' + S.from + ' → ' + S.to) + '&body=' + encodeURIComponent(msg);
     // шаги
     navB.forEach((btn, i) => { const k = i + 1; btn.disabled = k > S.max; btn.classList.toggle('is-done', k < S.step || (k < S.max && k !== S.step)); if (k === S.step) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current'); });
     paintTruck(); page(); save();
@@ -350,7 +351,7 @@
   function page() {
     const on = S.from && S.to;
     $('#finH').textContent = on ? S.from + ' → ' + S.to : 'Скажите, что и куда везти';
-    $('#finP').textContent = on ? [S.cargo ? CARGO[S.cargo] : '', S.max > 3 ? amount() : ''].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) || 'Маршрут есть. Осталось рассказать про груз.' : 'Пять вопросов, и заявка будет у логиста в WhatsApp.';
+    $('#finP').textContent = on ? [S.cargo ? CARGO[S.cargo] : '', S.max > 3 ? amount() : ''].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) || 'Маршрут есть. Осталось рассказать про груз.' : 'Пять вопросов, и заявка будет у логиста.';
     $('#finBtn').textContent = on ? (S.max === 5 ? 'Проверить и отправить' : 'Продолжить заявку') : 'Рассчитать перевозку';
     const mb = $('#mbarT'); if (mb) mb.innerHTML = on ? 'Продолжить<span class="mbar-x">&nbsp;заявку</span>' : 'Рассчитать<span class="mbar-x">&nbsp;доставку</span>';
   }
@@ -370,7 +371,7 @@
     k = clamp(k, 1, 5); S.step = k; S.max = Math.max(S.max, k); err.hidden = true;
     wz.dataset.step = k;
     steps.forEach(s => { const on = +s.dataset.step === k; s.hidden = !on; s.classList.toggle('is-on', on); });
-    back.hidden = k === 1; next.hidden = k === 5; $('#wzDone').hidden = true; wz.classList.remove('is-sent');
+    back.hidden = k === 1; next.hidden = k === 5; $('#wzDone').hidden = true; wz.classList.remove('is-sent'); $('#sendBtn').hidden = false; if (k === 5 && live === null) start();
     upd(); requestAnimationFrame(() => map.size());
     if (!quiet) {
       $('h3', steps[k - 1]).focus({ preventScroll: true });
@@ -392,7 +393,7 @@
     err.hidden = true; upd();
   });
   const bind = (id, fn) => $(id).addEventListener('input', e => { fn(e.target.value); upd(); });
-  bind('#wDetail', v => { S.detail = v.trim(); }); bind('#wName', v => { S.name = v.trim(); }); bind('#wNote', v => { S.note = v.trim(); });
+  bind('#wDetail', v => { S.detail = v.trim(); }); bind('#wName', v => { S.name = v.trim(); }); bind('#wNote', v => { S.note = v.trim(); }); bind('#wPhone', v => { S.phone = v.trim(); });
   bind('#wTemp', v => { S.temp = +v; });
   bind('#qRange', v => { S[S.mode === 'ton' ? 'ton' : 'pal'] = +v; });
   [['#dL', 'L'], ['#dW', 'W'], ['#dH', 'H'], ['#dT', 'T']].forEach(([id, k]) => bind(id, v => { S.dim[k] = v.replace(/[^\d.,]/g, '').replace('.', ','); }));
@@ -404,13 +405,34 @@
 
   /* ---------- отправка ---------- */
   const agreed = e => { if ($('#wAgree').checked) return true; e.preventDefault(); fail('Отметьте согласие на обработку персональных данных.'); $('#wAgree').focus(); return false; };
-  $('#waBtn').addEventListener('click', e => { if (!agreed(e)) return; $('#wzDone').hidden = false; wz.classList.add('is-sent'); });
-  $('#waMail').addEventListener('click', agreed);
+  const done = html => { const d = $('#wzDone'); d.innerHTML = html; d.hidden = false; wz.classList.add('is-sent'); d.focus({ preventScroll: true }); };
+  $('#waBtn').addEventListener('click', e => { if (!agreed(e)) return; done('<b>Заявка открыта в WhatsApp.</b> Нажмите там «Отправить», и она придёт логисту.'); });
+  // ключ формы берём заранее, на пятом шаге: по нему же понятно, принимает ли сервер заявки
+  async function start() { try { const j = await (await fetch('api/zayavka.php?start=1', { cache: 'no-store' })).json(); live = !!(j && j.ok && j.ready); tok = live ? j.t : ''; } catch (x) { live = false; } return live; }
+  const post = async () => { try { return await (await fetch('api/zayavka.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: tok, consent: true, company_site: $('#wSite').value, from: S.from, to: S.to, phone: S.phone, text: message() }) })).json(); } catch (x) { return { ok: false, code: 'net' }; } };
+  $('#sendBtn').addEventListener('click', async e => {
+    const b = e.currentTarget, lab = $('span', b);
+    if ((S.phone || '').replace(/\D/g, '').length < 7) { fail('Укажите телефон, по которому логист сможет перезвонить.'); $('#wPhone').focus(); return; }
+    if (!agreed(e)) return;
+    err.hidden = true; b.disabled = true; lab.textContent = 'Отправляем…';
+    if (live === null) await start();
+    if (!live) {   // сервер заявки не принимает (нет PHP или почта не настроена): открываем письмо в почтовой программе
+      b.disabled = false; lab.textContent = 'Отправить заявку';
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Заявка на перевозку: ' + S.from + ' → ' + S.to) + '&body=' + encodeURIComponent(message());
+      return done('<b>Заявка открыта в почтовой программе.</b> Нажмите там «Отправить», и она придёт логисту. Если письмо не открылось, скопируйте текст или позвоните.');
+    }
+    let r = await post();
+    if (!r.ok && (r.code === 'token' || r.code === 'expired') && await start()) r = await post();
+    if (!r.ok && r.code === 'fast') { await new Promise(x => setTimeout(x, 4000)); r = await post(); }
+    b.disabled = false; lab.textContent = 'Отправить заявку';
+    if (r.ok) { b.hidden = true; $('#wPhone').value = ''; S.phone = ''; return done('<b>Заявка отправлена.</b> Номер ' + r.id + ', ' + r.time + ' по московскому времени. Логист перезвонит по указанному телефону.'); }
+    fail(r.code === 'net' ? 'Нет связи с сайтом. Проверьте интернет и нажмите ещё раз. Или позвоните: 8 800 775-06-05.' : (r.msg || 'Заявка не отправилась. Позвоните нам: 8 800 775-06-05.'));
+  });
   $('#wAgree').addEventListener('change', () => { err.hidden = true; });
   $('#waCopy').addEventListener('click', async e => {
     const b = e.currentTarget; let ok = false;
     try { await navigator.clipboard.writeText(message()); ok = true; } catch (x) { const r = document.createRange(); r.selectNodeContents($('#waText')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch (y) {} }
-    b.textContent = ok ? 'Скопировано' : 'Текст выделен'; setTimeout(() => { b.textContent = 'Скопировать текст'; }, 2200);
+    b.textContent = ok ? 'Скопировано' : 'Текст выделен'; setTimeout(() => { b.textContent = 'скопировать текст'; }, 2200);
   });
 
   /* ---------- входы в подбор со всей страницы ---------- */

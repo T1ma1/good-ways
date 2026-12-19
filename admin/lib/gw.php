@@ -22,6 +22,7 @@ function config()
     $c = [
         'setup_key' => '',
         'anketa_to' => '',
+        'zayavka_to' => '',
         'mail_from' => '',
         'mail_from_name' => 'Сайт Good Ways',
         'mail_mode' => 'mail',

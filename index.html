@@ -175,7 +175,7 @@
     <div class="calc-head">
       <div>
         <p class="eyebrow mono"><i class="dot"></i>Расчёт перевозки</p>
-        <h2 class="h2" data-split>Соберите свой рейс, заявка уйдёт нам в WhatsApp</h2>
+        <h2 class="h2" data-split>Соберите свой рейс, заявка уйдёт логисту на почту</h2>
       </div>
       <p class="calc-sub">Пять коротких вопросов: маршрут, груз, объём, срок, отправка. Можно ответить «не знаю» — логист уточнит.</p>
     </div>
@@ -275,13 +275,15 @@
           <h3 tabindex="-1">Проверьте и отправьте</h3>
           <div class="wa"><div class="wa-b"><p id="waText"></p></div></div>
           <div class="f2">
+            <label class="txt"><span>Телефон для связи</span><input id="wPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+7 900 000-00-00" required aria-required="true"></label>
             <label class="txt"><span>Как к вам обращаться</span><input id="wName" autocomplete="given-name" maxlength="60" placeholder="Имя, по желанию"></label>
-            <label class="txt"><span>Комментарий</span><input id="wNote" autocomplete="off" maxlength="300" placeholder="Адрес, пропуск, время"></label>
           </div>
+          <label class="txt"><span>Комментарий</span><input id="wNote" autocomplete="off" maxlength="300" placeholder="Адрес, пропуск, время"></label>
+          <input type="text" id="wSite" name="company_site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="chk"><input type="checkbox" id="wAgree"><i></i><span>Согласен с <a href="privacy.html">политикой конфиденциальности</a> и даю <a href="consent.html">согласие на обработку персональных данных</a></span></label>
-          <a class="btn btn-wa" id="waBtn" href="https://wa.me/79036224808" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg><span>Отправить в WhatsApp</span></a>
-          <p class="wz-done" id="wzDone" role="status" hidden><b>Заявка открыта в WhatsApp.</b> Нажмите там «Отправить», и она придёт логисту.</p>
-          <p class="wz-alt">Нет WhatsApp? <button type="button" id="waCopy">Скопировать текст</button>, <a id="waMail" href="mailto:info@good-ways.ru">отправить почтой</a> или <a href="tel:88007750605">позвонить</a></p>
+          <button class="btn btn-send" id="sendBtn" type="button"><span>Отправить заявку</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="wz-done" id="wzDone" role="status" tabindex="-1" hidden></p>
+          <p class="wz-alt">Удобнее в мессенджере? <a id="waBtn" href="https://wa.me/79036224808" target="_blank" rel="noopener">Отправить в WhatsApp</a>, <button type="button" id="waCopy">скопировать текст</button> или <a href="tel:88007750605">позвонить</a></p>
         </div>
 
         <p class="form-err" id="wzErr" role="alert" hidden></p>
@@ -489,7 +491,7 @@
     <div>
       <p class="eyebrow mono"><i class="dot"></i>Ваш рейс</p>
       <h2 class="h2" id="finH">Скажите, что и куда везти</h2>
-      <p class="fin-p" id="finP">Пять вопросов, и заявка будет у логиста в WhatsApp.</p>
+      <p class="fin-p" id="finP">Пять вопросов, и заявка будет у логиста.</p>
     </div>
     <div class="fin-a">
       <a class="btn" href="#calc" data-magnet><span id="finBtn">Рассчитать перевозку</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
