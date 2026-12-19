@@ -619,3 +619,30 @@ html{-webkit-tap-highlight-color:transparent}
   .steps p{opacity:1;padding-top:6px}
   .steps li{color:var(--ink)}
 }
+
+/* ============ НЕБОЛЬШОЕ ОКНО НА КОМПЬЮТЕРЕ ============ */
+/* шапка: пункты меню и телефон не переносятся на вторую строку */
+.nav a,.hdr-tel{white-space:nowrap}
+@media (min-width:1081px) and (max-width:1280px){
+  .hdr{gap:12px}
+  .nav{gap:0}
+  .nav a{padding:10px 9px;font-size:14.5px}
+  .nav a::after{left:9px;right:9px}
+  .hdr-tel{font-size:15px}
+}
+/* невысокое окно: первый экран и «Как работаем» ужимаются по высоте, фура и все пять шагов остаются на виду */
+@media (min-width:901px) and (max-height:880px){
+  :root{--tw:min(1040px,74vw,96svh);--road:max(10svh,50px)}
+  .hero{min-height:460px}
+  .hero-copy{padding-top:clamp(84px,14.5svh,124px)}
+  .hero-h{font-size:clamp(34px,min(6.5vw,12.2svh),98px);margin:clamp(10px,2.4svh,22px) 0 clamp(12px,2.8svh,24px)}
+  .hero-lead{font-size:16px;max-width:460px}
+  .hero-cta{margin-top:clamp(14px,3svh,26px)}
+  .how .h2{font-size:clamp(28px,min(4.6vw,7.4svh),60px);margin-top:clamp(10px,2svh,22px)}
+  .steps{margin-top:clamp(12px,2.6svh,32px)}
+  .steps li{padding:clamp(8px,1.9svh,17px) 0}
+  .steps h3{font-size:clamp(18px,min(2vw,3.7svh),26px)}
+  .steps p{font-size:15px;line-height:1.45}
+  .steps li.is-on p{padding-top:4px}
+  .how-map svg{max-height:76svh}
+}
