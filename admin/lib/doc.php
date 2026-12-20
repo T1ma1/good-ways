@@ -249,6 +249,7 @@ function page($file, $title, $desc, $body, $opt = [])
 <a class="skip" href="#main">К содержанию</a>' . $banner . '
 <header class="dh"><div class="wrap dh-in">
   <a class="dh-logo" href="index.html"><img src="assets/img/logo.svg" width="210" height="34" alt="Good Ways, на главную"></a>
+  <a class="dh-back" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>На главную</span></a>
   <nav aria-label="Партнёрам">' . $n('partneram.html', 'Партнёрам') . $n('oferta.html', 'Оферта') . $n('rekvizit.html', 'Реквизиты') . $n('anketa.html', 'Анкета') . '</nav>
   <a class="dh-tel" href="tel:88007750605">8 800 775-06-05</a>
 </div></header>
